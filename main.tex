@@ -13,6 +13,7 @@
 \pagestyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\RR}{\mathbb{R}}
@@ -35,22 +36,26 @@
 \maketitle
 
 \begin{abstract}
-We prove Conjecture~7 of Chen and \DJ{}okovi\'c on the length filtration
-of complex separable states. For $k\ge 2$ parties of local dimensions
-$d_i\ge 2$, put $D=\prod_i d_i$ and $s=1+2\sum_i(d_i-1)$.
-The least number of pure product states whose mixtures have nonempty
-interior in the trace-one Hermitian space is $\ceil{D^2/s}$.
-Complexification reduces the problem to spanning a tensor space by affine
-tangents to a Segre variety with each factor repeated twice. We move
-points off coordinate subspaces and bound the dimensions of the families
-of forms that can obstruct the resulting first-order map. A separate
-argument treats two binary factors. Exact finite-field computations
-certify fourteen small formats.
+For a complex system of $k\ge2$ parties with local dimensions
+$d_i\ge2$, mixtures of at most $m$ pure product states have nonempty
+interior in the trace-one Hermitian space exactly when
+$m\ge\ceil{D^2/s}$, where
+$D=\prod_i d_i$ and $s=1+2\sum_i(d_i-1)$. This proves the critical
+length conjecture of Chen and \DJ{}okovi\'c. We also determine the
+dimension at every positive integer $m$. It is $\min(ms,D^2)-1$,
+except for two parties of dimensions $2,L$ at $m=2L-1$, where it
+is one less. After complexification each local factor occurs twice
+in a Segre product. We move points off coordinate subspaces and
+bound the families of relations and annihilators that can obstruct
+maximal rank to first order. Exact finite-field calculations cover
+the remaining small cases. For signed decompositions in dimensions
+$2,L$, the largest typical Hermitian rank lies between $3L-1$ and
+$3L$ and equals $3L-1$ for odd $L$.
 \end{abstract}
 
 \section{The length filtration}\label{sec:length}
 
-Let $\mathcal H=\bigotimes_{i=1}^k\CC^{d_i}$ have dimension
+For $k\ge2$ and $d_i\ge2$, let $\mathcal H=\bigotimes_{i=1}^k\CC^{d_i}$ have dimension
 $D=\prod_i d_i$. A pure product state is
 the orthogonal projector $vv^*$ for a unit product vector $v\in\mathcal H$.
 Write $\mathcal S_m$ for the set of convex combinations of at most $m$
@@ -62,8 +67,8 @@ first $m$ for which $\mathcal S_m$ has interior in
  \qquad \dim_{\RR}\mathcal A=D^2-1.
 \]
 In particular the question concerns the dimension of a set of states.
-It makes no assertion about the largest individual length or about the
-interior status of a prescribed state.
+The largest individual length and the interior status of a prescribed
+state, such as $I_D/D$, are separate questions.
 
 \begin{theorem}\label{thm:main}
 Let $k\ge 2$ and let $d_1,\ldots,d_k$ be integers at least two. Set
@@ -71,20 +76,42 @@ Let $k\ge 2$ and let $d_1,\ldots,d_k$ be integers at least two. Set
  D=\prod_{i=1}^k d_i,\qquad s=1+2\sum_{i=1}^k(d_i-1),
  \qquad r=\ceil{\frac{D^2}{s}}.
 \]
-Then $\mathcal S_m$ has nonempty interior in $\mathcal A$ if and only
-if $m\ge r$.
+For every positive integer $m$, the set $\mathcal S_m$ has nonempty
+interior in $\mathcal A$ if and only if $m\ge r$. More precisely,
+\[
+ \dim_{\RR}\mathcal S_m=\min\{ms,D^2\}-1-\epsilon_m .
+\]
+Here $\epsilon_m=1$ if the list of dimensions is $(2,L)$ up to
+permutation and $m=2L-1$, and $\epsilon_m=0$ otherwise.
 \end{theorem}
 
-This is Conjecture~7 in the manuscript numbering of Chen and
-\DJ{}okovi\'c~\cite{CD}. They give the Jacobian formulation and prove
-the $2\times L$ case. The corresponding tensor problem is related to
-the induction of Abo, Ottaviani and Peterson~\cite{AOP} for secants of
-Segre varieties. In particular their Proposition~4.7 treats the four
-vector sizes $(2,2,L,L)$. The result on products of projective lines
-of Catalisano, Geramita and Gimigliano~\cite{CGG} covers the all-binary
-products with at least six factors. These references give context.
-We derive the interpolation bounds needed below, including the binary
-cases, without a classification of defective Segre varieties.
+The interior assertion is Conjecture~3.4 of Chen and
+\DJ{}okovi\'c~\cite{CD} (Conjecture~7 in the preprint). Lockhart
+\cite[Theorem~3(b)]{Lockhart} proved the pure-ensemble measure-zero
+bound below $r$. Chen and \DJ{}okovi\'c proved the dimension upper
+bound $ms-1$ in \cite[Theorem~8]{CDdim}, formulated the Jacobian
+test, and proved the threshold for $2\times L$
+\cite[Theorem~5.1]{CD}. They also reported sixteen verified formats
+after their conjecture. Seven recur among our fourteen direct
+filling checks.
+
+The dimension formula amounts to determining every secant dimension
+of a Segre product of at least four factors in which each vector size occurs with even
+multiplicity. This settles the even number of factors in
+Question~6.4 of Abo, Ottaviani and Peterson~\cite{AOP} on equal
+sizes, and the doubled formats in their Question~6.6.
+Their Proposition~4.7 already gives the
+exceptional family $(2,2,L,L)$, including the defect one step before
+filling. Catalisano, Geramita and Gimigliano~\cite[Theorem~4.1]{CGG}
+cover the all-binary products with at least six factors.
+Chiantini, Ottaviani and Vannieuwenhoven~\cite[Theorem~1.1]{COV}
+prove generic identifiability up to order $r-1$ for ambient vector
+dimension at most $15000$ outside their listed exceptions.
+In particular their result implies independence in all twenty-nine
+formats checked below at the lower order. We give independent
+certificates and treat the unbounded ranges without a classification.
+Section~\ref{sec:typical} relates the threshold to exact lengths
+and to the typical Hermitian ranks of Nie and Yang~\cite{NY}.
 
 \subsection{The cone and the two copies of each factor}
 
@@ -99,21 +126,19 @@ trace half-space the coordinates $(\tr H,H/\tr H)$ identify this cone
 with $(0,\infty)\times\mathcal S_m$, so the two interior questions
 are equivalent.
 
-If $ms<D^2$ the polynomial maps of the charts have images of
-$D^2$-dimensional measure zero. Indeed on a bounded closed box they
-are Lipschitz. Subdivision into $O(n^{ms})$ boxes of diameter $O(1/n)$
-covers the image by sets whose total bounding volume is
-$O(n^{ms-D^2})$. Countably many boxes suffice. Equivalently, in the
-trace-one space we may set the first positive coefficient to one
-before dividing the sum by its trace. This leaves $ms-1$ parameters
-and bounds the dimension by $ms-1$ by the same covering argument.
-Conversely a differential of rank $D^2$ at positive weights gives
-interior by varying the variables
-of an invertible minor. To see this last assertion directly, translate
-and apply linear changes so that the restricted map is $z+E(z)$ with
-$E(0)=0$ and $\|DE\|\le 1/2$ on a small closed ball. For any $y$ in
-the ball of half the radius the iteration $z\mapsto y-E(z)$ stays
-in the ball and converges by geometric decay of successive differences.
+We use real semialgebraic dimension, equivalently the largest number
+of coordinates onto which a projection has interior. The chart images
+are semialgebraic by the Tarski--Seidenberg theorem. Their dimension
+is the largest real Jacobian rank. Indeed an invertible minor gives interior
+in the corresponding projection by the inverse function theorem.
+Conversely, a projection with interior contains a tuple algebraically
+independent over $\QQ$. At a preimage the projected Jacobian has full
+row rank, by applying the derivation rule of
+Section~\ref{sec:tools} to the polynomial chart map in rational
+Hermitian coordinates. This argument works for a finite union of
+charts. Since trace normalization removes one dimension, a cone rank
+of $R$ at general parameters gives dimension $R-1$ in $\mathcal A$.
+In particular $ms<D^2$ precludes interior.
 
 Every complex matrix is uniquely $A+iB$ with $A,B$ Hermitian. Thus
 complexifying the Hermitian target gives the whole matrix space.
@@ -134,16 +159,27 @@ span the affine cone tangent to the Segre variety, equivalently the
 sum of the spaces obtained by varying one whole factor at a time.
 The latter description also works off the chosen chart.
 
-A spanning example in any charts gives a nonzero maximal minor at
-general points of the standard charts. Indeed the whole-factor columns
-are polynomial in the vectors, and the nonvanishing of a minor and of
-the designated coordinates are simultaneous open conditions. Scaling
-vectors does not change their tangent spaces. After the invertible
-changes back to the complexified real map, some maximal minor is still
-a nonzero polynomial. A polynomial vanishing on a real open box is zero,
-by the one-variable assertion applied successively. Hence real parameters
-give full rank with all weights one. It remains to span the $D^2$
-coordinates with $r$ tangents to the doubled format.
+Write $R_m$ for the dimension of the sum of $m$ general affine
+tangents in this format. Specializations outside a chart give valid
+lower bounds. Indeed the whole-factor columns are polynomial, so a
+nonzero minor and nonzero leading coordinates can be required
+simultaneously, and rescaling the vectors preserves the tangents.
+The chart columns span the same spaces at all nonzero weights.
+After the invertible coordinate changes, some $R_m$-minor of the
+real Jacobian, evaluated at weights one \emph{after} differentiation,
+is a nonzero polynomial. It cannot vanish on a real open box, by
+the one-variable assertion applied successively. All larger minors
+vanish identically. Thus $\dim_{\RR}\mathcal S_m=R_m-1$.
+Over $\CC$ this same number is the projective dimension of the
+closure of the $m$-term sums, since the transcendence degree of the
+coordinate functions is their generic Jacobian rank by the same
+derivation rule.
+
+It suffices to span at $r$ and, when $s\nmid D^2$, to prove
+independence at $p=\floor{D^2/s}$, apart from the stated exception.
+Taking subsets gives all smaller orders and adding points preserves
+spanning. In the exceptional family we also compute $R_p$ and prove
+independence at $p-1$.
 
 \subsection{Where the integer remainder enters}
 
@@ -156,19 +192,36 @@ bounds the rank by
 \[
        \min(48,16+6p)+\min(96,32+6(16-p)).
 \]
-Filling would require both $p\ge 6$ and $p\le 5$. The maximum is $142$
-against $144$ rows. Moving points across the split can recover the
-missing dimensions. The relevant data are the actual relations among
-the columns of the first block and the linear forms vanishing on the
-second.
+Filling would require both $p\ge6$ and $p\le5$. At $p=5$ the bound
+is maximal, with $46$ columns for $48$ rows on the line and $98$
+for $96$ on the plane. Moving a point off the plane recovers the
+two missing dimensions in the example of Section~\ref{sec:finite}.
+The relevant data are the relations in the plane block and the
+forms annihilating the line block.
 
-Section~\ref{sec:relations} bounds the ranks of these pairings when a
-single factor is split. Section~\ref{sec:independence} supplies the
-smaller independent tangent systems. We apply the bounds in
-Section~\ref{sec:nonbinary} when the second largest physical dimension
-is at least three. Section~\ref{sec:binary} treats the remaining lists
-by splitting one or two binary factors. Section~\ref{sec:finite}
-specifies the finite checks and concludes the proof.
+A motion induces a map from relations in the overfull rows to
+missing directions in the other rows. Even when the dimensions
+balance, an individual form can miss some relations. The key is to
+bound how many parameters such low-rank forms can have. This lets us
+choose the motions simultaneously. At the order just below filling,
+the direction of the test reverses. We count relations instead, using
+the same pairing. For even $L$ in $(3,L)$ the count needs one further
+condition, obtained from the left and right kernels of a matrix
+pencil.
+
+A related first-order specialization occurs in the contemporaneous
+work of Jeddi~\cite{Jeddi} on Segre--Veronese embeddings of bidegree
+$(1,2)$. There the two quadratic slots share a vector. Here the two
+copies vary independently, and the relations arise from common
+simple points.
+
+Section~\ref{sec:relations} develops the pairing for one split
+factor. Sections~\ref{sec:independence} and~\ref{sec:nonbinary}
+prove filling when the second largest physical dimension is at least
+three. Section~\ref{sec:binary} treats the remaining lists, using a
+square of four rows for odd orders. Section~\ref{sec:lower} proves
+independence below filling. Section~\ref{sec:finite} specifies the
+finite calculations and completes the proof.
 
 \section{Interpolation and parameter counts}\label{sec:tools}
 
@@ -194,7 +247,7 @@ Rank lower bounds are witnessed by nonzero minors. Finitely many such
 conditions proved separately on the same product of chart spaces hold
 together, since the product of the minors is nonzero. We may take
 general chart coordinates algebraically independent over $\QQ$, or
-over the field of already fixed constants. Only finitely many choices
+over the finitely generated field of already fixed constants. Only finitely many choices
 are needed at each stage. A nonzero polynomial over such a field
 cannot vanish on a free tuple. This also permits simultaneous tests
 on all subsets of a finite list. A general simple point increases any
@@ -301,6 +354,8 @@ the corresponding minor of the complement. Eliminating both identity
 blocks in the displayed block matrix leaves precisely $B$.
 \end{proof}
 
+The same first variation is useful in both directions. Surjectivity
+fills the target, while injectivity gives independent columns.
 We will choose $N$ speed variables algebraically independent over the
 label field. A nonzero tuple of forms annihilating the resulting map
 may be normalized in one coordinate and then multiplied by a scalar
@@ -312,11 +367,19 @@ speeds, the tower rule gives
 \]
 The first inequality holds because the new scalar is an entry of $F_*$.
 Consequently $R\ge\delta(F_*)$ excludes such a tuple. This counts a
-single common scale and chooses one set of speeds for all forms.
+single common scale and chooses one set of speeds for all forms. The identical count applies to a
+nonzero tuple of relations killed by the map.
 
 \subsection{A bound for filling by tangents}
 
-\begin{lemma}\label{lem:saturation}
+The stationarity argument below is the specialization of Taveira
+Blomenhofer and Casarotti~\cite[Lemma~3.2]{BC} to two copies of the
+tangent family. Their intersection dimension at step $i-1$ is
+$v-a_i$ in the notation of the proof. We include the argument and
+sum the distinct deficits to obtain the rounding used here. Compare
+the general estimate in \cite[Corollary~3.5]{BC}.
+
+\begin{lemma}[Filling bound]\label{lem:saturation}
 For a Segre variety of ambient vector dimension $N$ and affine tangent
 dimension $v$, general tangents span by $\floor{N/v+(v-1)/2}$ points.
 \end{lemma}
@@ -410,7 +473,7 @@ the number of independent conditions on the speeds in this pair for
 
 \subsection{Two exclusions for low ranks}
 
-\begin{lemma}\label{lem:exclusions}
+\begin{lemma}[Two bounds on low ranks]\label{lem:exclusions}
 Assume every nonzero form in $F$ is irreducible in homogeneous
 coordinates. For $0\ne f\in F$ put $\ell=\ell(f)<e$ and
 $u=\delta_{\QQ(I,J,Z)}(f)$, so that $0\le u\le b$. Then
@@ -418,7 +481,7 @@ $u=\delta_{\QQ(I,J,Z)}(f)$, so that $0\le u\le b$. Then
        \ell<q \quad &\Longrightarrow\quad u\le b-e+\ell ,
                                                     \label{eq:exclusion1}\\
        q>\ell+b-u \quad &\Longrightarrow\quad
-                         t\le 2b+2\ell-2u .         \label{eq:exclusion2}
+                         t\le 2b+\ell-2u .         \label{eq:exclusion2}
 \end{align}
 \end{lemma}
 
@@ -447,7 +510,9 @@ multiples of $f$.
 If $\ell<q$ the final space contains $f$ and an independent form.
 Select $t-e+\ell$ evaluation pivots among $Z$, meaning a subset
 imposing all the independent conditions on the initial space.
-Once $f$ and these pivots are fixed, the final space is determined.
+Over the field generated over $H$ by $f$ and just these pivots, the
+final space has a basis by row reduction. In particular we can
+choose the independent form over this field.
 Each of the other $e-\ell$ points lies on two coprime forms in that
 space, by irreducibility of $f$. Before choosing $Z$, the conditions
 of doubles at $J$ and simples at $I$ allow $t+b$ dimensions for $f$.
@@ -529,12 +594,12 @@ by $h-2$ parameters. Comparing the two orders of counting yields
      \le\delta_H(Z,f,g)
      \le t+\ell+b+m-\ell+t(h-2).
 \]
-In fact $t\le 2b+\ell-2u$, which implies \eqref{eq:exclusion2}.
+This gives \eqref{eq:exclusion2}.
 \end{proof}
 
 \subsection{Choosing all speeds at once}
 
-\begin{proposition}\label{prop:one}
+\begin{proposition}[Simultaneous filling]\label{prop:one}
 In the mixed split above, assume $t\ge e$, the stated tangent
 independence, and irreducibility in each sink. For $1\le u\le b$
 put $L_u=\floor{(du-1)/c}$. The $r$ tangents fill if for each such
@@ -542,7 +607,7 @@ $u$ both inequalities in at least one of the following rows hold.
 \[
  \begin{array}{lll}
   \mathrm{(A)} & L_u<q,       & u>b-e+L_u,\\
-  \mathrm{(B)} & q>L_u+b-u,   & t>2b+2L_u-2u .
+  \mathrm{(B)} & q>L_u+b-u,   & t>2b+L_u-2u .
  \end{array}
 \]
 \end{proposition}
@@ -586,7 +651,7 @@ of the prescribed parameter spaces.
 
 \subsection{Blocks of sizes two and three}
 
-\begin{lemma}\label{lem:pair}
+\begin{lemma}[Plane blocks]\label{lem:pair}
 In vector sizes $(2,P,Q)$ let $2\le p\le\min(P,Q)$. Then $p$ general
 tangents and $t$ general fibers of the first factor are independent if
 \begin{equation}\label{eq:pair}
@@ -629,8 +694,8 @@ $\floor{p(P+Q-2p)/2}$ fibers beyond the corner. Taking subsets gives
 \eqref{eq:pair}. For $p=0$ just use coordinate fibers.
 \end{proof}
 
-\begin{lemma}\label{lem:triple}
-For $p\ge 2$ tangents and $t$ fibers of the first factor in $(3,L,L)$
+\begin{lemma}[Three-dimensional blocks]\label{lem:triple}
+For $L\ge 3$, $p\ge 2$ tangents and $t$ fibers of the first factor in $(3,L,L)$
 put $C=\ceil{t/\floor{L/2}}$. Independence holds if
 \begin{equation}\label{eq:triple}
                   L-C\ge 3,\qquad 2p\le 3(L-C-1).
@@ -1022,7 +1087,7 @@ source kernels, even if a filled sink also has relations.
 
 \subsection{Using the simple points absent from the sink}
 
-\begin{lemma}\label{lem:private}
+\begin{lemma}[Simple points seen only by the source]\label{lem:private}
 For an active pair assume
 \begin{equation}\label{eq:private}
                          m\ge t\ge e+b-1 .
@@ -1201,7 +1266,7 @@ singular at at most one label of any chosen source. Here $t$ is
 $q$ or $q-1$, so $t\ge e$, but the larger deficit requires a
 different argument from \eqref{eq:private}.
 
-\begin{lemma}\label{lem:last}
+\begin{lemma}[The two remaining deficits]\label{lem:last}
 Fix a source and one of these sinks with deficit $b$. For a nonzero
 $f\in F$ of rank $\ell=\ell(f)<e$ let $u$ be its parameter count over
 all labels. Then
@@ -1275,12 +1340,270 @@ at least $\ell_1+\ell_2$ independent conditions on the speeds.
 Section~\ref{sec:tools} excludes this tuple. Lemma~\ref{lem:variation}
 proves filling for every $L\ge 17$.
 
+\section{One order below filling}\label{sec:lower}
+
+Assume $s\nmid D^2$ and put $p=\floor{D^2/s}$. We seek an injective
+first variation on the relations at $p$ points. The estimates for
+forms give estimates for relations by counting the same incidence
+in the other order.
+
+\subsection{Reversing the one-factor test}
+
+Let $x\ge3$ and use the split of Section~\ref{sec:nonbinary} with
+$p$ in place of $r$. Thus $M-p=qh+b$, $0\le b<h$, and $c=p-xq$.
+If $c\le0$, distribute the points evenly. Each row has at most
+$q$ doubles and the largest count is at most $\ceil{M/s}$, so
+Lemma~\ref{lem:peel} and Lemma~\ref{lem:split} give independence
+outside the four qualifications of Lemma~\ref{lem:peel}.
+
+Otherwise $q=\floor{M/s}$, since
+$M/s\le (M-p)/h<M/s+1/h$ and $q<p/x\le M/s$.
+Thus $0<c<x$, $b>0$, and with $d=x-c$, $e=h-b$ we have
+$ce<db$. The $c$ sources have $q+1$ doubles each and the $d$ sinks
+have $q$ each. The pairing and Lemma~\ref{lem:exclusions} of
+Section~\ref{sec:relations} apply unchanged when $t=p-2q-1\ge e$,
+the smaller tangents are independent and each nonzero sink form is
+irreducible. Indeed the two row sizes, the pivot count and the
+multiplier count use no inequality between $ce$ and $db$.
+
+\begin{proposition}[Simultaneous independence]\label{prop:dual}
+Under these hypotheses put $H_v=\floor{(cv-1)/d}$ for $1\le v\le e$.
+The $p$ tangents are independent if for every such $v$ at least
+one of the following tests holds.
+\[
+ \begin{array}{lll}
+  \mathrm{(A')} & q\ge e, & H_v<v,\\
+  \mathrm{(B')} & q>e-1+H_v, & t>e-1+2H_v .
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+Take any source relation $\kappa$ with $v=\delta(\kappa)\ge1$ over
+the labels. For one sink let $\rho$ be the rank of
+$F\to\CC^{q+1}$, $f\mapsto(df(i)\kappa_i)_{i\in I}$.
+Suppose $\rho\le H_v$. Since $cv\le ce<db$, we have $H_v<b$.
+Choose $f$ general in this kernel
+over the labels and $\kappa$. For $u=\delta(f)$ and $\ell=\ell(f)$,
+\[
+ u\ge b-\rho,\qquad \ell\le e-1,\qquad
+ v+b-\rho=\delta(\kappa,f)\le u+e-\ell .
+\]
+Indeed $\kappa$ belongs to the kernel defining the rank $\ell$.
+Under (A'), \eqref{eq:exclusion1} gives $v\le\rho$, a contradiction.
+Under (B'), $q>\ell+b-u$ and $t>\ell+2(b-u)$ contradict
+\eqref{eq:exclusion2}.
+
+Now take a nonzero tuple of source relations in the kernel of the
+first variation and rescale once as in Section~\ref{sec:tools}.
+Choose a component of largest parameter count $v$. The tuple costs
+at most $cv$ parameters. At each sink the speeds from this component
+alone give at least $H_v+1$ independent equations. Different sinks
+use disjoint speeds, so $d(H_v+1)\ge cv$ excludes the tuple.
+\end{proof}
+
+\paragraph{Ranges.}
+Run the same bounded tests as in Section~\ref{sec:nonbinary}, replacing
+$r$ by $p$ in the irreducibility tests and (A), (B) by (A'), (B').
+The routine \texttt{lower\_ranges} skips integral $D^2/s$ and includes
+the four qualifications of Lemma~\ref{lem:peel}. The exceptions are
+the cases with $x\ge3$ on the two independence lists in
+Section~\ref{sec:finite}, together with $(3,L)$ for even $36\le L<50$.
+
+Outside the bounded ranges with $B>1$ or with $B=1$ and $x\ge5$,
+the estimates for $z=M/s$ in Section~\ref{sec:nonbinary} give
+$q\ge h-1$ and $t=(x-2)q+c-1\ge2h-2$ in the mixed case.
+These imply (B') since $H_v\le b-1$. The irreducibility arguments
+still work. For $B=1$, $p\ge x^2L/4-1>(x+1)L-2$ and $q-x+1\ge L$.
+For $B>1$ the only change in the large-$C$ simple count is rounding
+down. The difference $z(x-2)h/(h+2)$ there exceeds $h/2$ by
+\eqref{eq:multilarge}, absorbing this loss. For $B=1$, $L\ge50$,
+the division formulas give $p=4(2L-5)$ for $x=4$ and
+$p=3(3L-5)/2$ for $x=3$ and odd $L$. Both give $c=0$.
+
+\subsection{A matrix pencil for $(3,L)$ with even $L$}\label{sec:pencil}
+
+Let $L\ge36$ be even and $B=1$. Division gives
+\[
+ \begin{gathered}
+ p=9L/2-7,\qquad q=3L/2-3,\qquad t=q+1,\\
+ b=3L/2+7,\qquad e=L/2-7,\qquad c=2,\qquad d=1 .
+ \end{gathered}
+\]
+We have $p>4L-2$, $q-2\ge L$ and $t\ge e$, so the local hypotheses
+hold. To use the last paragraph of the proof of
+Proposition~\ref{prop:dual} it suffices to exclude $\rho\le2e-1$.
+The missing estimate comes from the points at which two forms have
+dependent gradients.
+
+Write a trilinear form $f$ as $y^{\mathsf T}f_a z$ in vector sizes
+$(3,L,L)$, with $f_a$ a matrix linear in $a$.
+\begin{lemma}[Contact of two trilinear forms]\label{lem:contact}
+Let $0\ne f\in F$ and let $g$ be independent of $f$ and vanish at all
+$p$ labels. Over the field of $f,g$, a label at which their two
+gradients have combined rank at most one contributes at most $h-3$
+parameters, with at most five exceptions among the labels.
+\end{lemma}
+\begin{proof}
+We first prove $\rank f_a\ge3$ for every projective $a$.
+On the space of forms singular at $J$ the slice map at any fixed
+$a$ is injective. Indeed a form with zero slice descends to a
+trilinear form with first factor $\CC^3/\langle a\rangle$.
+The first coordinates of the $q$ double labels project to at least
+$q-2$ distinct projective directions in
+the quotient. Indeed no three of the original points are collinear
+and no three lines through disjoint pairs concur, by generality.
+If $a$ is a label direction, discard that label. Otherwise at most
+two pairs coalesce. For $L$ distinct directions the corresponding
+vectors in each of the last two factors are bases. Their tangents
+fill by the diagonal construction of Lemma~\ref{lem:pair}. The
+descended form is singular there, hence zero.
+
+Thus $f_a\ne0$. If $\rank f_a\le2$, count $a$ first with two parameters and the
+matrix with at most $4L-4$ (choose pivot rows and columns at its
+rank). At each double label $(a_i,y_i,z_i)$, differentiation in the
+whole first factor gives $y_i^{\mathsf T}f_a z_i=0$. This costs
+one condition on each of the $q$ labels. These labels, $a$ and $f_a$ now determine $f$
+by injectivity. The other $p-q$ labels lie on $f$. This bounds the
+total count of the labels by $2+4L-4+p(h-1)<ph$, a contradiction.
+
+We next show that for a general $a$ over the field of $f,g$ no member
+$g_a-\lambda f_a$ has rank at most one. Otherwise $\lambda$ is
+unique, since the difference of two such matrices has rank at most
+two. It is algebraic over the rational function field in $a$ by a
+$2\times2$ minor with nonzero quadratic coefficient. Every conjugate
+also solves all the minor equations, so uniqueness in characteristic
+zero makes it rational. Write it as a reduced fraction
+of homogeneous polynomials of the same degree (it is unchanged by
+rescaling $a$). Clearing denominators in all $2\times2$ minors shows
+that any irreducible factor of the denominator divides every
+$2\times2$ minor of $f_a$. This contradicts the rank bound at a projective zero
+of that factor. Thus $\lambda$ is constant. A linear space of
+matrices of rank at most one has a common left or right factor,
+since two rank-one matrices independent on both sides have sum of
+rank two. Consequently $g-\lambda f$ factors off an $L$-group.
+It is nonzero and vanishes at $p>4L-2$ labels, contrary to the simple
+projection bound of Section~\ref{sec:nonbinary}.
+
+At a common zero with dependent gradients, some nontrivial linear
+combination of the two forms is singular. The corresponding matrix
+$P$ has $y$ and $z$ in its left and right kernels, since the value
+and all chart derivatives vanish. If $\rank P\ge2$, allowing one
+parameter for the combination still saves at least $4-1=3$
+parameters. For rank one, $a$ costs at most one parameter by the
+preceding paragraph and the combination is algebraic over $a$ by
+the minor equation. The two kernels save two more parameters.
+Finally $P=0$ requires proportional slices. Some two-coordinate
+minor of the pair of vectorized slices is a nonzero quadratic in
+$a$, again by the preceding paragraph. At most five general first
+coordinates lie on such a conic, since six impose independent
+conditions on quadrics. This proves the assertion.
+\end{proof}
+
+Fix a source and a nonzero $\kappa$ in its relation space. If the
+rank $\rho$ on the single sink were at most $2e-1<b$, choose $f$
+general in the kernel over the labels and $\kappa$ as in
+Proposition~\ref{prop:dual}. We have $b-u\le2e-1$ and $\ell\le e-1$,
+so $q>\ell+b-u$. Repeat the multiplier count in
+Lemma~\ref{lem:exclusions}. Its auxiliary $g$ vanishes at all labels.
+At least $t-\ell-5$ labels of $Z$ now cost at most $h-3$ each by
+Lemma~\ref{lem:contact}, even before adjoining $I,J$. All others
+still cost at most $h-2$ by coprimality. Subtracting $t-\ell-5$
+from the upper bound in that count gives
+\[
+ 2t\le 2(b-u)+2\ell+5\le 2(3e-2)+5 .
+\]
+This contradicts $t=3L/2-2$. Thus the two sources together map
+injectively for general speeds.
+
+\subsection{Binary factors at the lower order}
+
+First suppose $k\ge3$, with $X,j,M,h,s,z$ as in
+Section~\ref{sec:binary}. For even $p$, use $p/2$ points on each
+line of the first binary factor. The tests in \eqref{eq:even} with
+$p/2$ in place of the local variable $p$ now give independence:
+each row receives $(p/2)s\le2M$ columns.
+For $k=3$ and $L\ge17$, $p=8L-12$ and $\ceil{p/4}=2L-3$.
+The first test reads $4L-6+2L(2L-3)\le4L^2$ and independence on
+$X$ was proved through $2L-2$ in Section~\ref{sec:twoL}.
+For $2\le L\le16$ the three tests at the start of that subsection,
+with order $p$, leave $(2,2,2),(2,2,4)$ and $(2,2,L)$ for
+$8\le L\le16$ for the finite checks. For $k=4,L=2,3$ the orders
+$28,52$ pass the even test and subsequent binary splits directly
+(\texttt{lower\_ranges}). In all remaining cases with $k\ge4$,
+the estimates in Section~\ref{sec:four} for the even test and
+independence through $\floor{z+2}$ apply since $p\le4z$. At the
+exceptional comparison $j=4,L=4$ the even test reads
+$39+10\cdot20=239\le256$.
+
+For odd $p$ left over we have $k\ge4$ and $z\ge2h$ (the case
+$j=4,L=4$ has even $p=78$). Write $p=4q+w$, $B_0=M-qs$ and use
+both tables of Section~\ref{sec:binary} unchanged. This time
+\[
+ w=1:\quad s/4<B_0<s/2,\qquad
+ w=3:\quad 3s/4<B_0<s .
+\]
+The two deficits are positive. When $w=1$ both excesses are
+positive. When $w=3$ discard any source of nonpositive excess
+from the kernel calculation. Even if $B_0=h+2$, the only case
+of negative excess, the other source has excess $h$ and the sinks
+have total deficit $2(h-1)$. Thus in every case the sum of positive
+excesses is at most the total deficit, using $ps<4M$ when neither
+excess is negative.
+
+For each remaining pair $e+b-1\le2h-2\le q-1\le t\le m$.
+The same promotions as in Section~\ref{sec:four} suffice, since the
+sink of size $q-1$ needs at most two and a sink of size $q$ at most
+one. Lemma~\ref{lem:private} excludes any pair of nonzero $\kappa,f$
+with $df(i)\kappa_i=0$ for every $i$. Equivalently, for fixed
+nonzero $\kappa$ the map on $F$ has rank $b$. A nonzero tuple of
+relations would therefore impose at least the total deficit in
+speed equations, by restricting at each sink to speeds from one
+nonzero source. The common-scale count gives injectivity.
+
+\subsection{The defect for two parties of sizes $2,L$}
+
+We give the specialization of \cite[Proposition~4.7]{AOP} explicitly.
+Write $n=L-1\ge1$. At $2n$ points split the first binary factor
+equally. The $n$ tangents in each $(2,L,L)$ row are independent by
+the diagonal construction, and the $n$ incoming simple columns fit.
+At $2n+1$ general points group the four factors into two pairs of
+sizes $(2,L)$. In each pair the projected points determine a unique
+hyperplane. Its bilinear equation is irreducible, since a product
+could cover at most $1+(L-1)$ labels. The product of the two
+hyperplane equations annihilates all the tangents. Interchanging the
+two $L$-factors gives an independent product by unique factorization.
+Thus the codimension is at least two.
+
+To show equality add two general simple points. Split one $L$ as
+$n+1$, putting $2n-1$ doubles and both simples in the size-$n$
+block, and two doubles in the line. The line fills, since two
+independent tangents in $(2,2,L)$ have dimension $2(L+2)$ and receive
+$2n-1$ simple points. The other row needs $2n-1$ doubles, two
+simples and two fibers of its size-$n$ factor in $(2,2,n,L)$.
+Split the last factor as $n+1$. Put one double and one fiber in
+the line and all remaining data in the size-$n$ block.
+
+The line now requires a tangent in $(2,2,n)$, one size-$n$ fiber
+and $2n-2$ simples. The fiber misses the tangent except at zero:
+choose its binary product vector outside the matrix tangent at the
+double label. The dimensions sum to $(n+2)+n+2n-2=4n$.
+In $(2,2,n,n)$ we need $2n-2$ doubles, two simples and one fiber
+in each $n$-factor. Split the first binary factor equally, putting
+one simple and one fiber on each line. Each $(2,n,n)$ row requires
+$n-1$ tangents, one fiber and $n$ simples. Put the tangents on the
+first $n-1$ diagonal cells as in Lemma~\ref{lem:pair}. Support the
+fiber on the last row or column with binary direction distinct from
+all the preceding directions. It adds $n$ dimensions, so the simples
+fill. This also works for $n=1$ with an empty diagonal list. The
+common open set argument proves the asserted codimension two.
+
 \section{Finite certificates and conclusion}\label{sec:finite}
 
-The finite part of the proof consists of the integer comparisons
-specified above and the following direct ranks. Each format in the
-table is a list of physical dimensions. Each rank is the full ambient
-\emph{vector} dimension $D^2$ in the doubled format at the stated $r$.
+The proof uses the integer comparisons above, fourteen direct ranks
+at the filling order, and thirteen direct ranks and sixteen induced
+maps at the lower order. Each format in the tables lists physical
+dimensions. The filling ranks below are the full ambient \emph{vector}
+dimensions $D^2$ in the doubled formats at the stated $r$.
 
 \begin{center}
 \begin{tabular}{@{}lrr@{\qquad\qquad}lrr@{}}
@@ -1340,8 +1663,43 @@ eliminations on rectangular examples and replays recovered relations
 against the unpacked vectors. The direct rank in each row of the table
 is attained at both primes.
 
-\paragraph{Four checks of the induced map.}
-As a separate check, \texttt{bridge} computes the map
+\paragraph{Independence at the lower order.}
+Here $p=\floor{D^2/s}$ and the required rank is $ps$. In the following
+thirteen formats \texttt{lower\_witness} uses the same seed $709$ and
+the same construction modulo $127$ as \texttt{row\_witness}, stopping
+after $p$ points and testing the \emph{columns} for independence:
+\[
+ \begin{gathered}
+ (3,L)\ (4\le L\le10),\quad (4,5),\quad (4,6),\\
+ (2,3,3),\quad(2,3,4),\quad(2,2,2),\quad(2,2,4).
+ \end{gathered}
+\]
+The other sixteen independence certificates use the first variation.
+The source and target columns of the table give the total relation
+dimension and the total deficit.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Format & Source & Target & Induced rank\\
+\midrule
+$(4,14)$ &21&22&21\\
+$(5,7)$  &15&22&15\\
+$(5,13)$ &33&34&33\\
+$(7,7)$  &25&26&25\\
+$(7,8)$  &32&36&32\\
+$(7,10)$ &40&42&40\\
+$(8,8)$  &35&42&35\\
+$(2,2,L)$, $8\le L\le16$ &$4L-18$&$2L+15$&$4L-18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Computing the induced map.}
+For the preceding table \texttt{bridge} uses the split of
+Section~\ref{sec:lower} at $p$ points. The unsplit vector sizes are
+$(x,L,L)$ in the first seven rows and $(2,2,L,L)$ in the last.
+For the binary square $w=1$
+and the cell order is $00,11,01,10$. It computes
 \eqref{eq:pairing} over $\FF_{127}$, restarting with seed $202$
 in each format. It generates the row systems in source order and
 then sink order with the nonzero chart coordinates just described.
@@ -1353,7 +1711,19 @@ The checked dimensions agree with the full row or column counts.
 For each source in order and then each sink take one
 \texttt{randrange(127)} speed per source point and evaluate
 \eqref{eq:pairing} on these bases. Ordinary elimination gives the
-following ranks.
+preceding ranks. To see why this suffices in characteristic zero,
+lift all coordinates and speeds to integers. Each row block of the
+initial matrix $J$ has maximal possible rank modulo $127$, hence the
+same rank over $\QQ$. The block matrix in Lemma~\ref{lem:variation}
+has integer entries, so its rank cannot drop on passing to $\QQ$.
+The identity in that lemma therefore transfers the induced rank
+lower bound as well. The map is injective on the entire kernel,
+since all sink rows have independent columns. Lemma~\ref{lem:variation}
+now gives $ps$ independent columns for a general motion.
+
+\paragraph{Additional checks.}
+At the filling order $r$, the same routine gives the following four
+controls. None is needed to infer a rank at the lower order.
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -1377,35 +1747,227 @@ one prime supplies no upper bound for general points over $\CC$.
 
 \paragraph{Reproduction.}
 The standard-library program checks the finite inequalities by integer
-arithmetic, including the equality of the combined exception set
-with the fourteen displayed formats. From the directory containing
+arithmetic, including the equality of the exception sets
+with the displayed lists at both orders. From the directory containing
 the program run
 \begin{center}
-\texttt{OMP\_NUM\_THREADS=1 python3 -IB -W error verify.py}
+\texttt{OMP\_NUM\_THREADS=1 python3 -B -W error verify.py}
 \end{center}
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
-Every sorted list has second largest dimension either at least three
-or equal to two. In the first case Section~\ref{sec:nonbinary} and
-the eight bipartite ranks give spanning. In the second case
-Section~\ref{sec:binary} and the other six ranks give spanning.
-Permuting factors preserves rank. In each format the surjective
-complex differential at $r$ terms gives a surjective real cone
-differential at positive weights by Section~\ref{sec:length}.
-Trace normalization gives interior in $\mathcal A$. Monotonicity
-settles $m\ge r$, and $ms<D^2$ excludes every $m<r$.
+For the second largest dimension at least three,
+Section~\ref{sec:nonbinary} and the eight bipartite filling ranks
+give $R_r=D^2$. Otherwise Section~\ref{sec:binary} and the other
+six filling ranks give the same equality. At integral $D^2/s$ this
+is also independence. At nonintegral $D^2/s$,
+Section~\ref{sec:lower} and the independence certificates give
+$R_p=ps$, except for $(2,L)$ where $R_p=D^2-2=ps-1$ and
+$R_{p-1}=(p-1)s$. Taking subsets or adding points and applying
+Section~\ref{sec:length} gives both assertions.
 \end{proof}
 
-\section*{Author contributions and disclosure}
+\section{Exact lengths and Hermitian ranks}\label{sec:typical}
+
+There are two natural choices of coefficients for the same product
+projectors. With nonnegative coefficients let $L_{\max}$ be the
+maximum length of a separable state. With arbitrary real coefficients
+let the \emph{Hermitian rank} of $H\in\operatorname{Herm}(\mathcal H)$
+be the fewest terms in a signed sum for $H$. Following Nie and
+Yang~\cite[Section~2.3, Problem~7.1]{NY}, a rank is typical if its
+level set has positive Lebesgue measure. Write $g$ for the least
+order at which the signed sums are Euclidean dense in the whole
+Hermitian space. This is their generic Hermitian rank.
+
+\begin{corollary}\label{cor:typical}
+The exact lengths attained on nonempty open subsets of $\mathcal A$
+are all integers from $r$ to $L_{\max}$. The typical Hermitian ranks
+are all integers from $r$ to $g$. For any partition of the parties
+into two nonempty groups of dimensions $A,B$,
+\[
+ \max\{r,D+(A-1)(B-1)\}\le g\le 2r .
+\]
+In particular for two parties of sizes $2,L$, every rank from
+$2L$ through $3L-1$ is typical.
+\end{corollary}
+
+The interval property is general. See Bernardi, Blekherman and
+Ottaviani~\cite[Theorem~1.1]{BBO} and Qi, Comon and
+Lim~\cite[Lemma~3.4]{QCL}. For minimum typical rank and the
+factor-two bound compare Blekherman and Teitler~\cite[Theorems~2
+and~3]{BT}. Here the dimension formula supplies the lower endpoint
+in both problems, answering the typicality question after (2.15)
+of \cite{NY}. The inertia bound below shows that this endpoint can differ from $g$.
+
+\begin{proof}
+Let $C_j$ consist of sums of at most $j$ terms in either convention,
+including zero. These sets are semialgebraic by projection. For such
+sets positive measure is equivalent to having interior, and a dense
+semialgebraic set has null complement. Indeed, away from the zero
+sets of the finitely many nonzero polynomials in a sign description,
+membership is locally constant. In both conventions the first order
+with interior is $r$, by Theorem~\ref{thm:main} and the same
+parameter bound for signed sums.
+
+Suppose $j\ge r$ and $C_{j+1}\setminus C_j$ has empty interior.
+For $U=\operatorname{int} C_j$ and any allowed term $a$, the open
+set $U+a$ is then contained in $\overline{C_j}$. In fact, with
+$V=\operatorname{int}\overline{C_j}$ we have $V+a\subseteq V$,
+since $U$ is dense in $V$ by the sign description. Iterating and
+letting a positive multiple of a fixed element of $V$ tend to zero
+shows that $\overline{C_j}$ contains every allowed finite sum.
+In the positive case $C_j$ is closed by compactness on the trace-one
+slice, so this forces $j\ge L_{\max}$. The maximum is finite since
+linear dependence eliminates redundant positive terms. In the
+signed case the difference $C_r-C_r$ contains a ball about zero.
+Scaling gives $C_{2r}=\operatorname{Herm}(\mathcal H)$, so $j\ge g$
+and $g\le2r$. Conversely ranks above $g$ form a null set. Trace
+normalization transfers the positive statement to $\mathcal A$.
+
+For the remaining lower bound we use the negative eigenvalue count
+attained in Johnston~\cite[Theorem~2]{Johnston}. Here is a direct
+construction. Number the two grouped bases from zero, let
+$N=\min(A,B)$, and choose distinct $0<t_1<\cdots<t_{N-1}<1$.
+Put
+\[
+ v_k=\sum_{i+j=k} e_i\otimes e_j,\qquad
+ H=\sum_{k=0}^{A+B-2}
+       \left(N-\sum_{\nu=1}^{N-1}t_\nu^k\right)v_kv_k^* .
+\]
+All coefficients are positive. Partial transposition in the second
+group sends the entry at $(i,j'),(i',j)$ to $(i,j),(i',j')$.
+It can be nonzero only if $i+j'=i'+j$, so the blocks are indexed by
+$i-j$. In a block of size
+$n$, with first pair $(i_0,j_0)$, the matrix is
+\[
+ N\mathbf1\mathbf1^{\mathsf T}-
+ \sum_{\nu=1}^{N-1}t_\nu^{i_0+j_0}
+       u(t_\nu)u(t_\nu)^{\mathsf T},
+ \qquad u(t)=(1,t,\ldots,t^{n-1})^{\mathsf T}.
+\]
+It is negative definite on $\mathbf1^\perp$ by Vandermonde
+independence, and has positive diagonal. Thus there are
+$D-(A+B-1)$ negative eigenvalues in total. Adding a sufficiently
+small positive multiple of the identity makes $H$ positive definite
+and preserves this count on an open neighborhood. Every signed
+decomposition there needs at least $D$ positive terms by inertia,
+and at least $(A-1)(B-1)$ negative terms after partial transposition,
+which preserves the sign of every product term. This open set gives
+the claimed lower bound on $g$.
+\end{proof}
+
+\begin{proposition}\label{prop:qubit}
+For two parties of dimensions $2,L$ the generic Hermitian rank satisfies
+\[
+                 3L-1\le g\le 3L .
+\]
+If $L$ is odd, $g=3L-1$.
+\end{proposition}
+\begin{proof}
+Only the upper bounds remain. Since $g$ is defined by Euclidean
+closure, we may work on a dense set. Write a Hermitian matrix as
+\[
+       \begin{pmatrix} A&Z\\ Z^*&B\end{pmatrix},
+       \qquad Z=P+iQ,\qquad P=P^*,\quad Q=Q^* .
+\]
+We may suppose $Q$ invertible and $Q^{-1}P$ of simple spectrum:
+these are nonvanishing polynomial conditions after clearing
+denominators, realized by $Q=I$ and a real diagonal $P$ with
+distinct entries.
+
+\smallskip
+\noindent\emph{Decomposing the off-diagonal block.}
+We claim that $Z$ is a sum of at most $L+1$ terms $z_j u_j u_j^*$
+with complex $z_j\ne0$. Moreover, a real eigenvalue contributes a
+single isolated coordinate after congruence. Indeed $Q^{-1}P$ is
+self-adjoint for the nondegenerate form $Q$. Two eigenvectors are
+$Q$-orthogonal unless their eigenvalues are conjugate. Hence in an
+eigenbasis both $P$ and $Q$ split into real eigenlines and a block
+of conjugate pairs. In each pair rescale so that the restriction
+of $P-tQ$ is
+\[
+          \begin{pmatrix}0&\bar\lambda-t\\ \lambda-t&0\end{pmatrix}.
+\]
+The real eigenlines already give individual terms.
+
+On the remaining block, of size $b>0$, put $K(t)=P-tQ$ using the
+restricted matrices. Choose a real polynomial $F(t)$ of degree $b$
+with distinct real roots and the same leading coefficient as
+$\det K(t)$. We can choose $w$ such that
+\[
+       1-\frac{F(t)}{\det K(t)}=w^* K(t)^{-1}w .
+\]
+Indeed the left side has only simple poles, conjugate residues and
+no polynomial part. A pair of coordinates $(1,c)$ of $w$ gives
+$c/(\lambda-t)+\bar c/(\bar\lambda-t)$, so each pair of residues
+can be prescribed. By the rank-one determinant identity,
+$\det(K(t)-ww^*)=F(t)$. The modified pencil has only simple real
+eigenvalues and thus is diagonal by congruence by the preceding
+orthogonality argument. This gives $b$ terms for the modified block
+and one more for $ww^*$. The $b$ vectors in those first terms form
+a basis of the block.
+
+\smallskip
+\noindent\emph{Completing the diagonal blocks.}
+Congruences in the second factor preserve Hermitian rank. For each
+term of $Z$ choose a nonzero real $a_j$ and subtract the single
+signed product term
+\[
+  \begin{pmatrix} a_j & z_j\\ \bar z_j & |z_j|^2/a_j\end{pmatrix}
+        \otimes u_j u_j^* .
+\]
+The residual is block diagonal and costs at most the sum of its two
+ordinary ranks by spectral decomposition. If there are $L$ terms,
+this gives $3L$ immediately. With either $L$ or $L+1$ terms we can
+save one diagonal rank: after the other choices, if the first
+residual block before the last subtraction is $A_0$, set
+$a_j=1/(u_j^*A_0^{-1}u_j)$. This is defined for general $A$ and
+makes that block singular. Thus $3L$ always suffices on a dense
+set, and $3L-1$ suffices when all eigenvalues are real.
+
+Finally, suppose there is both a real eigenvalue and a nonreal pair.
+In the isolated first coordinate take $u_0=e_1$ and $a_0=A_{11}\ne0$.
+There are $L-1$ basis vectors of the complementary block, with one
+extra vector $w$ from the perturbation, extended by zero on all real
+eigenlines. Use $a_j=T$ on those basis vectors. Put
+\[
+ B_0=B-\frac{|z_0|^2}{a_0}e_1 e_1^*,\qquad a_w=w^*B_0^{-1}w .
+\]
+For general $A,B$ these choices are defined and nonzero. As
+$T\to+\infty$ the second residual block tends to the singular matrix
+$B_0-ww^*/a_w$, since $z_w=1$. The first residual block has zero
+top left entry, fixed off-diagonal row $v^*$ and lower block
+$E-TC$ with $C$ positive definite. Replacing its top left entry by
+$v^*(E-TC)^{-1}v$ makes it singular and changes it by $o(1)$.
+Replacing both residuals by these singular matrices therefore
+approximates the original matrix with at most
+$(L+1)+2(L-1)=3L-1$ signed terms. For each fixed admissible $Z$
+the required choices of $A,B$ are dense. When $L$ is odd a real
+eigenvalue always exists, since the characteristic polynomial is
+real. This proves the claim.
+\end{proof}
+
+\section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{AOP}
 H.~Abo, G.~Ottaviani and C.~Peterson,
 Induction for secant varieties of Segre varieties,
 \emph{Trans. Amer. Math. Soc.} \textbf{361} (2009), 767--792.
 \href{https://doi.org/10.1090/S0002-9947-08-04725-9}{doi:10.1090/S0002-9947-08-04725-9}.
+
+\bibitem{BBO}
+A.~Bernardi, G.~Blekherman and G.~Ottaviani,
+On real typical ranks,
+\emph{Boll. Unione Mat. Ital.} \textbf{11} (2018), 293--307.
+\href{https://doi.org/10.1007/s40574-017-0134-0}{doi:10.1007/s40574-017-0134-0}.
+
+\bibitem{BT}
+G.~Blekherman and Z.~Teitler,
+On maximum, typical and generic ranks,
+\emph{Math. Ann.} \textbf{362} (2015), 1021--1031.
+\href{https://doi.org/10.1007/s00208-014-1150-3}{doi:10.1007/s00208-014-1150-3}.
 
 \bibitem{CGG}
 M.~V.~Catalisano, A.~V.~Geramita and A.~Gimigliano,
@@ -1414,6 +1976,14 @@ are not defective for $n\ge 5$,
 \emph{J. Algebraic Geom.} \textbf{20} (2011), 295--327.
 \href{https://doi.org/10.1090/S1056-3911-10-00537-0}{doi:10.1090/S1056-3911-10-00537-0}.
 
+\bibitem{CDdim}
+L.~Chen and D.~\v{Z}.~\DJ{}okovi\'c,
+Dimensions, lengths, and separability in finite-dimensional quantum systems,
+\emph{J. Math. Phys.} \textbf{54} (2013), 022201.
+\href{https://doi.org/10.1063/1.4790405}{doi:10.1063/1.4790405}.
+Theorem numbering in
+\href{https://arxiv.org/abs/1206.3775v4}{arXiv:1206.3775v4}.
+
 \bibitem{CD}
 L.~Chen and D.~\v{Z}.~\DJ{}okovi\'c,
 Length filtration of the separable states,
@@ -1421,6 +1991,45 @@ Length filtration of the separable states,
 \href{https://doi.org/10.1098/rspa.2016.0350}{doi:10.1098/rspa.2016.0350}.
 Manuscript numbering in
 \href{https://arxiv.org/abs/1602.05278}{arXiv:1602.05278}.
+
+\bibitem{COV}
+L.~Chiantini, G.~Ottaviani and N.~Vannieuwenhoven,
+An algorithm for generic and low-rank specific identifiability of
+complex tensors,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{35} (2014), 1265--1287.
+\href{https://doi.org/10.1137/140961389}{doi:10.1137/140961389}.
+
+\bibitem{Jeddi}
+S.~Jeddi, Secant dimensions of Segre--Veronese varieties of
+bidegree $(1,2)$: the ordered-dimension range, version~2 (2026).
+\href{https://doi.org/10.5281/zenodo.25777903}{doi:10.5281/zenodo.25777903}.
+
+\bibitem{Johnston}
+N.~Johnston, Non-positive-partial-transpose subspaces can be as large
+as any entangled subspace,
+\emph{Phys. Rev. A} \textbf{87} (2013), 064302.
+\href{https://doi.org/10.1103/PhysRevA.87.064302}{doi:10.1103/PhysRevA.87.064302}.
+
+\bibitem{Lockhart}
+R.~B.~Lockhart, Optimal ensemble length of mixed separable states,
+\emph{J. Math. Phys.} \textbf{41} (2000), 6766--6771.
+\href{https://doi.org/10.1063/1.1290055}{doi:10.1063/1.1290055}.
+
+\bibitem{NY}
+J.~Nie and Z.~Yang, Hermitian tensor decompositions,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{41} (2020), 1115--1144.
+\href{https://doi.org/10.1137/19M1306889}{doi:10.1137/19M1306889}.
+
+\bibitem{QCL}
+Y.~Qi, P.~Comon and L.-H.~Lim,
+Semialgebraic geometry of nonnegative tensor rank,
+\emph{SIAM J. Matrix Anal. Appl.} \textbf{37} (2016), 1556--1580.
+\href{https://doi.org/10.1137/16M1063708}{doi:10.1137/16M1063708}.
+
+\bibitem{BC}
+A.~Taveira Blomenhofer and A.~Casarotti,
+Nondefectivity of invariant secant varieties,
+\href{https://arxiv.org/abs/2312.12335v2}{arXiv:2312.12335v2} (2024).
 
 \end{thebibliography}
 \end{document}

@@ -2,8 +2,8 @@
 
 Run with Python 3.9 or later, with assertions enabled. No files or packages
 are needed. A fixed seed specifies coordinates, never a probabilistic test.
-The arithmetic bounds and direct ranks enter the proof. The four induced
-maps and the coordinate and elimination checks are independent controls.
+The proof uses the arithmetic tests, direct ranks and subcritical lifts.
+The four filling lifts and the coordinate checks are independent controls.
 """
 
 from itertools import combinations_with_replacement, product
@@ -29,7 +29,17 @@ DIRECT = {
     (2, 2, 2, 3): (53, 576),
 }
 
-# Physical dimensions: (sum of source nullities, sum of sink deficits).
+# Independence at the floor. The other exceptional cases use the induced map.
+LOW_DIRECT = ({(3, L) for L in range(4, 11)} |
+              {(4, 5), (4, 6), (2, 3, 3), (2, 3, 4), (2, 2, 2), (2, 2, 4)})
+LOW_LIFTS = {
+    (4, 14): (21, 22), (5, 7): (15, 22), (5, 13): (33, 34),
+    (7, 7): (25, 26), (7, 8): (32, 36), (7, 10): (40, 42),
+    (8, 8): (35, 42),
+    **{(2, 2, L): (4*L-18, 2*L+15) for L in range(8, 17)},
+}
+
+# Additional controls at the ceiling: (source nullity, sink deficit).
 LIFTS = {
     (5, 5): (16, 12),
     (5, 7): (24, 10),
@@ -285,19 +295,26 @@ def three_legs():
         assert A*(A+x-1) <= x*9*9*(x-1)
 
 
-def one_leg_check(x, L, B=1, w=0):
+def one_leg_check(x, L, B=1, w=0, *, lower=False):
     M = x*B*L*L
     h = 2*L+x+w-3
     s = h+x
-    r = ceildiv(x*M, s)
+    if lower and x*M % s == 0:
+        return True   # Filling is independence.
+    r = x*M//s if lower else ceildiv(x*M, s)
     q, b = divmod(M-r, h)
     c = r-x*q
-    assert q >= 1 and r <= M and c >= 0
+    assert q >= 1 and r <= M and (lower or c >= 0)
     assert q + int(b > 0) <= ceildiv(M, s)
-    if not b or c >= x:
+    if lower and c <= 0:
+        assert ceildiv(r, x) <= q
+        return True
+    if not lower and (not b or c >= x):
         return True
     d, e, t = x-c, h-b, r-2*q-1
-    assert 0 < c < x and c*e >= d*b
+    assert 0 < c < x and 0 < b < h
+    assert c*e-d*b == r*s-x*M
+    assert (c*e < d*b) == lower
     if t < e:
         return False
     if B == 1:
@@ -313,6 +330,17 @@ def one_leg_check(x, L, B=1, w=0):
             assert H > 0
             if 2*C*H*(q-C+2) <= 2*M+C*H*h:
                 return False
+    if lower:
+        # A relation with v parameters would need too small a rank on F.
+        for v in range(1, e+1):
+            limit = (c*v-1)//d
+            assert 0 <= limit < b
+            if q >= e and v > limit:
+                continue
+            if q > e-1+limit and t > e-1+2*limit:
+                continue
+            return False
+        return True
     # Check the two exclusions for every possible dimension u.
     for u in range(1, b+1):
         limit = (d*u-1)//c
@@ -320,7 +348,7 @@ def one_leg_check(x, L, B=1, w=0):
         if limit < q and u > b-e+limit:
             continue
         # Strict inequality leaves at least two independent multipliers.
-        if q > limit+b-u and t > 2*b+2*limit-2*u:
+        if q > limit+b-u and t > 2*b+limit-2*u:
             continue
         return False
     return True
@@ -425,6 +453,61 @@ def binary_ranges():
     return small | {(2, 2, 2), (2, 2, 2, 2), (2, 2, 2, 3)}
 
 
+def lower_ranges():
+    failed = {(x, L) for x in range(3, 11) for L in range(x, 50)
+              if not one_leg_check(x, L, lower=True)}
+    even = {(3, L) for L in range(36, 50, 2)}
+    failed |= {(3, L) for L in (4, 6, 8, 10)}
+    assert failed == even | {(3, L) for L in range(4, 11)} | {
+        (4, 5), (4, 6), (4, 14), (5, 7), (5, 13), (7, 7),
+        (7, 8), (7, 10), (8, 8)}
+    failed -= even
+    for x in range(3, 8):
+        for L in range(x, 20):
+            for y in (2, 3):
+                if not one_leg_check(x, L, y*y, 2*y-2, lower=True):
+                    failed.add((y, x, L))
+    # First even L requiring the sharper contact estimate.
+    for L in range(36, 52, 2):
+        n, s, _ = parameters((3, L))
+        r = n//s
+        q, b = divmod(n//3-r, 2*L)
+        e = 2*L-b
+        assert (r, q, b) == (9*L//2-7, 3*L//2-3, 3*L//2+7)
+        assert r > 4*L-2 and q >= L+2 and r-2*q-1 == q+1
+        assert q > 3*e-2 and 2*(q+1) > 2*(3*e-2)+5
+    # Remaining small first dimensions admit equal allocations.
+    for x, L in ((3, 51), (4, 50), (4, 51)):
+        n, s, _ = parameters((x, L))
+        r = n//s
+        q = (n//x-r)//(s-x)
+        assert r == x*q and q == ((3*L-5)//2 if x == 3 else 2*L-5)
+    # At j=4, L=2,3 the floor order admits an even split.
+    for L in (2, 3):
+        M, h = 16*L**2, 2*L+2
+        r = 4*M//(h+3)
+        assert r % 2 == 0
+        p = r//2
+        count = ceildiv(p, 2)
+        assert p+h*count <= M
+        for i in (4, 3, 2):
+            count = ceildiv(count, 2)
+            assert (2*L+i-1)*count <= 2**(i-1)*L**2
+        assert count <= L
+    for L in range(2, 17):
+        M, h = 4*L**2, 2*L
+        r = 4*M//(h+3)
+        if r*(h+3) == 4*M:
+            continue
+        p, y = r//2, ceildiv(r, 4)
+        if (r % 2 == 0 and p+h*y <= M and
+                y+(h-1)*ceildiv(y, 2) <= M//2 and ceildiv(y, 2) <= L):
+            continue
+        failed.add((2, 2, L))
+    assert not LOW_DIRECT.intersection(LOW_LIFTS)
+    assert failed == LOW_DIRECT | set(LOW_LIFTS)
+
+
 def fold_slots(x, mask):
     """Two folds using 128 = 1 modulo 127, in separate 16-bit slots."""
     y = (x & mask) + ((x >> 7) & mask)
@@ -486,10 +569,13 @@ def chart_columns(shape, count, rng):
     return jets
 
 
-def bridge(dims, seed=202):
+def bridge(dims, seed=202, *, lower=False):
     """Compute the induced map in (1) on a single-leg or two-binary split."""
     rng = Random(seed)
     n, s, r = parameters(dims)
+    if lower:
+        r = n//s
+        assert r*s < n
     x, L = dims[-2:]
     if x >= 3:
         shape = (x, L, L)
@@ -505,21 +591,25 @@ def bridge(dims, seed=202):
         assert w == 1
         c, counts = 2, [q+1, q+1, q-1, q]
         outside = [{2, 3}, {2, 3}, {0, 1}, {0, 1}]
-    assert sum(counts) == r and r*s >= n
+    assert sum(counts) == r and min(counts) >= 1
+    assert sorted(shape) == sorted(list(dims)*2)[(1 if x >= 3 else 2):]
+    assert 0 < c < len(counts)
+    assert all(len(adj) == s-h-1 for adj in outside)
     assert prod(shape)*len(counts) == n and sum(d-1 for d in shape) == h
     groups = [chart_columns(shape, a, rng) for a in counts]
     kernels, duals = [], []
     for i, points in enumerate(groups):
         cols = [col for block in points for col in block]
         cols.extend(y[0] for j in sorted(outside[i]) for y in groups[j])
+        assert all(len(block) == h+1 for block in points)
         excess = len(cols)-prod(shape)
         if i < c:
             K = null_relations(cols)
-            assert len(K) == excess > 0
+            assert len(K) == excess > 0  # Full row rank of this source.
             kernels.append(K)
         else:
             F = null_relations(list(zip(*cols)))
-            assert len(F) == -excess > 0
+            assert len(F) == -excess > 0  # Full column rank of this sink.
             duals.append(F)
     velocities = []
     for i, K in enumerate(kernels):
@@ -541,8 +631,10 @@ def bridge(dims, seed=202):
         velocities.extend(cols)
     got = rank(velocities, 127)
     sizes = len(velocities), sum(map(len, duals))
-    assert sizes == LIFTS[dims] and got == sizes[1], (dims, sizes, got)
-    print("Lift", dims, "source", sizes[0], "target", sizes[1], "rank", got, flush=True)
+    assert sizes[0]-sizes[1] == r*s-n
+    expected = LOW_LIFTS if lower else LIFTS
+    assert sizes == expected[dims] and got == min(sizes), (dims, sizes, got)
+    print("Lower lift" if lower else "Lift", dims, "source", sizes[0], "target", sizes[1], "rank", got, flush=True)
 
 
 def arithmetic_controls():
@@ -571,6 +663,18 @@ def row_witness(dims):
     return got
 
 
+def lower_witness(dims):
+    n, s, _ = parameters(dims)
+    count = n//s
+    assert count*s < n
+    shape = tuple(d for d in dims for _ in range(2))
+    blocks = chart_columns(shape, count, Random(709))
+    columns = [v for block in blocks for v in block]
+    assert len(columns) == count*s and len(columns[0]) == n
+    assert not null_relations(columns), dims
+    print("Lower direct", dims, "terms", count, "rank mod 127", count*s, flush=True)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without optimization so that all assertions are active.")
@@ -579,6 +683,8 @@ def main():
     print("Prime, elimination, perturbation and physical coordinate checks passed.", flush=True)
     three_legs()
     assert single_ranges() | binary_ranges() == set(DIRECT)
+    lower_ranges()
+    assert len(LOW_DIRECT) == 13 and len(LOW_LIFTS) == 16
     assert len(DIRECT) == 14 and len(LIFTS) == 4
     print("Finite ranges, endpoints and exception lists passed.", flush=True)
     for dims, (count, size) in DIRECT.items():
@@ -588,7 +694,11 @@ def main():
         print("Direct", dims, "r", count, "rank mod 1009", a, "rank mod 127", b, flush=True)
     for dims in LIFTS:
         bridge(dims)
-    print("Passed all 14 direct certificates at both primes and all 4 lifts modulo 127.")
+    for dims in sorted(LOW_DIRECT):
+        lower_witness(dims)
+    for dims in LOW_LIFTS:
+        bridge(dims, lower=True)
+    print("Passed 14 filling ranks, 4 controls, 13 independence ranks and 16 independence lifts.")
 
 
 if __name__ == "__main__":
