@@ -1,0 +1,28 @@
+{
+  "title": "The critical length of multipartite complex separable states",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We prove Conjecture 7 of Chen and Đoković on the length filtration of complex separable states. For k ≥ 2 parties of local dimensions dᵢ ≥ 2, put D = ∏ dᵢ and s = 1 + 2 ∑ (dᵢ − 1). The least number of pure product states whose mixtures have nonempty interior in the trace-one Hermitian space is ⌈D²/s⌉. Complexification reduces the problem to spanning a tensor space by affine tangents to a Segre variety with each factor repeated twice. We move points off coordinate subspaces and bound the dimensions of the families of forms that can obstruct the resulting first-order map. A separate argument treats two binary factors. Exact finite-field computations certify fourteen small formats. The accompanying verify.py checks the finite inequalities, the fourteen direct ranks modulo 1009 and 127, and four induced maps modulo 127.",
+  "keywords": [
+    "separable states",
+    "critical length",
+    "quantum information",
+    "Segre varieties",
+    "tensor rank",
+    "secant varieties"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0"
+}
