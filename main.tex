@@ -1946,8 +1946,20 @@ eigenvalue always exists, since the characteristic polynomial is
 real. This proves the claim.
 \end{proof}
 
+\makeatletter\immediate\write\@auxout{\string\AddToHook{begindocument/end}{\string\hypersetup{allcolors=black}}}\makeatother
+\section*{Formalization}
+The \href{https://doi.org/10.5281/zenodo.25790024}{Lean~4 archive}
+contains proofs of all sixteen numbered results, from
+Theorem~\ref{thm:main} and Lemma~\ref{lem:split} through
+Proposition~\ref{prop:qubit}. Of the 43 finite tangent ranks in the
+physical formats, 36 follow from geometric arguments in Lean and
+seven from binary-field certificates lifted to characteristic zero.
+The modular checks in \texttt{verify.py} use separate witnesses.
+The file \texttt{SCOPE.md} matches each statement to its formal
+counterpart and explains where the proofs differ.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework, the proof strategy, and the Lean~4 formalization scope, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 

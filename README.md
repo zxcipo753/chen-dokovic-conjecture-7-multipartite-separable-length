@@ -2,7 +2,7 @@
 
 Qian Peng and Peiwei Wu  
 Corresponding author — Qian Peng ([qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au))  
-v1.1.0 · First released December 30, 2026 · [Repository](https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25790024)
+v1.1.1 · First released December 30, 2026 · [Repository](https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25790024)
 
 ## Result
 
@@ -21,7 +21,7 @@ With **signed** real coefficients the least typical Hermitian rank is $r$. In di
 
 ## Manuscript and versions
 
-[main.tex](main.tex) includes its bibliography. Two LaTeX passes resolve the internal references. The [first edition](https://doi.org/10.5281/zenodo.25790025) established the interior threshold. Version 1.1.0 adds the dimensions below filling, the exact-length and signed-rank results, and the corresponding independence certificates. A PDF with SHA-256 **4bd2ff403a3bbbda3290df0d26a18ff9acceef9e870e55603cc2cd3c688ec0ed** is the first edition. Use the revised source for the additional results.
+[main.tex](main.tex) includes its bibliography. Use a multipass build such as `tectonic --chatter minimal main.tex` to resolve cross-references and apply black link text throughout. The [first edition](https://doi.org/10.5281/zenodo.25790025) established the interior threshold. Version 1.1.0 adds the dimensions below filling, the exact-length and signed-rank results, and the corresponding independence certificates. This revision adds the formalization and leaves all numbered statements unchanged.
 
 | Sections | Argument |
 | --- | --- |
@@ -33,7 +33,13 @@ With **signed** real coefficients the least typical Hermitian rank is $r$. In di
 | 8 | Give the finite certificates and conclude the proof of Theorem 1. |
 | 9 | Deduce the interval of exact lengths and bound typical Hermitian ranks. |
 
+## Formalization
+
+The companion archive for v1.1.1 is `separable-critical-length-lean4-e2e-v111.tar.gz` at the [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25790024). Its `Separable/SCOPE.md` maps all sixteen numbered results to their Lean 4 statements. The proofs cover arbitrary physical dimensions. Of the 43 finite tangent ranks used in the argument, 36 have geometric proofs and seven use binary-field certificates lifted to characteristic zero.
+
 ## Reproduction
+
+The Python checks below use separate modular witnesses. The Lean proofs are independent of the script. Run Python without `-O` or `-OO` because the verifier requires assertions.
 
 Run the following from the directory containing [verify.py](verify.py) with Python 3.9 or later and assertions enabled. Only the standard library is required.
 
@@ -65,12 +71,4 @@ For the sixteen first variations the program checks maximal rank of each initial
 shasum -a 256 -c SHA256SUMS.txt
 ~~~
 
-In a source-only archive the manifest covers the five source and metadata files and omits the PDF. The same command checks that archive.
-
-The standalone Zenodo download of v1.0.0 omits the hidden metadata file. For a download containing just the manifest and the five public files, check those five entries with
-
-~~~sh
-grep -v '  \.zenodo\.json$' SHA256SUMS.txt | shasum -a 256 -c -
-~~~
-
-Use the full check whenever the metadata file is present. Keep files and checksums from the same version. [CITATION.cff](CITATION.cff) provides the preferred article citation and software metadata. The article and verifier are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+Keep the files and manifest from the same checkout. [CITATION.cff](CITATION.cff) provides the preferred article citation and software metadata. The article and verifier are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).

@@ -2,7 +2,7 @@
   "title": "The critical length of multipartite complex separable states",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a complex system of k ≥ 2 parties with local dimensions dᵢ ≥ 2, mixtures of at most m pure product states have nonempty interior in the trace-one Hermitian space exactly when m ≥ ⌈D²/s⌉, where D = ∏ dᵢ and s = 1 + 2 ∑ (dᵢ − 1). This proves Conjecture 3.4 of Chen and Đoković (Conjecture 7 in the preprint). Version 1.1.0 also determines the real dimension at every positive integer m. It is min(ms, D²) − 1 except in dimensions 2, L at m = 2L − 1, where it is one less. The proof uses first variations of tangent spaces on doubled Segre products. For signed decompositions in dimensions 2, L the largest typical Hermitian rank lies between 3L − 1 and 3L and equals 3L − 1 for odd L. The accompanying program checks the finite inequalities and exact modular certificates at both orders.",
+  "description": "For a complex system of k ≥ 2 parties with local dimensions dᵢ ≥ 2, mixtures of at most m pure product states have nonempty interior in the trace-one Hermitian space exactly when m ≥ ⌈D²/s⌉, where D = ∏ dᵢ and s = 1 + 2 ∑ (dᵢ − 1). This proves Conjecture 3.4 of Chen and Đoković (Conjecture 7 in the preprint). We also determine the real dimension at every positive integer m. It is min(ms, D²) − 1 except in dimensions 2, L at m = 2L − 1, where it is one less. The proof uses first variations of tangent spaces on doubled Segre products. For signed decompositions in dimensions 2, L the largest typical Hermitian rank lies between 3L − 1 and 3L and equals 3L − 1 for odd L. The accompanying program checks the finite inequalities and exact modular certificates at both orders. The Lean 4 formalization proves all sixteen numbered results, including the dimension formula at every positive order and the bounds on typical Hermitian ranks.",
   "keywords": [
     "separable states",
     "critical length",
@@ -25,5 +25,13 @@
     "Hermitian rank"
   ],
   "access_right": "open",
-  "license": "cc-by-4.0"
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
 }
