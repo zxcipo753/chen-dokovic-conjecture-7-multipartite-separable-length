@@ -2,7 +2,7 @@
   "title": "The critical length of multipartite complex separable states",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,7 +14,14 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a complex system of k ≥ 2 parties with local dimensions dᵢ ≥ 2, mixtures of at most m pure product states have nonempty interior in the trace-one Hermitian space exactly when m ≥ ⌈D²/s⌉, where D = ∏ dᵢ and s = 1 + 2 ∑ (dᵢ − 1). This proves Conjecture 3.4 of Chen and Đoković (Conjecture 7 in the preprint). We also determine the real dimension at every positive integer m. It is min(ms, D²) − 1 except in dimensions 2, L at m = 2L − 1, where it is one less. The proof uses first variations of tangent spaces on doubled Segre products. For signed decompositions in dimensions 2, L the largest typical Hermitian rank lies between 3L − 1 and 3L and equals 3L − 1 for odd L. The accompanying program checks the finite inequalities and exact modular certificates at both orders. The Lean 4 formalization proves all sixteen numbered results, including the dimension formula at every positive order and the bounds on typical Hermitian ranks.",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "<p>First released on 2026-12-30 (v1 DOI: 10.5281/zenodo.25790025).</p><p>For a complex system of k ≥ 2 parties with local dimensions dᵢ ≥ 2, mixtures of at most m pure product states have nonempty interior in the trace-one Hermitian space exactly when m ≥ ⌈D²/s⌉, where D = ∏ dᵢ and s = 1 + 2 ∑ (dᵢ − 1). This proves Conjecture 3.4 of Chen and Đoković (Conjecture 7 in the preprint). We also determine the real dimension at every positive integer m. It is min(ms, D²) − 1 except in dimensions 2, L at m = 2L − 1, where it is one less. The proof uses first variations of tangent spaces on doubled Segre products. For signed decompositions in dimensions 2, L the largest typical Hermitian rank lies between 3L − 1 and 3L and equals 3L − 1 for odd L; subsequent remarks in Section 9 of the manuscript also establish the exact even-L endpoint and a sharp operator-norm ball.</p><p>The accompanying Lean 4 formalization covers the numbered results in the paper (excluding the two subsequent remarks in Section 9). The Python program checks the finite inequalities and exact modular certificates at both orders.</p>",
   "keywords": [
     "separable states",
     "critical length",
@@ -27,6 +34,11 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25833433",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
     {
       "identifier": "https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length",
       "relation": "isSupplementedBy",

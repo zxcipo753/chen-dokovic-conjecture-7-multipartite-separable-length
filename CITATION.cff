@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 type: software
 message: "Please cite the accompanying article for the theorem and this release for the verification code."
 title: "The critical length of multipartite complex separable states"
-version: "1.1.1"
+version: "1.1.2"
 date-released: "2026-12-30"
 authors:
   - given-names: Qian
@@ -29,5 +29,5 @@ preferred-citation:
   doi: "10.5281/zenodo.25790024"
   year: 2026
   date-published: "2026-12-30"
-  version: "1.1.1"
+  version: "1.1.2"
   url: "https://github.com/zxcipo753/chen-dokovic-conjecture-7-multipartite-separable-length"
